@@ -1,0 +1,9 @@
+.section {
+  position: relative;
+}
+
+/* The viewer carries its own viewport/HUD/control styling (PartDemo.module.css);
+   the frame just provides the calm paper margin the comp shows around it. */
+.frame {
+  position: relative;
+}

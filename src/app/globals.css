@@ -1,0 +1,450 @@
+@import "tailwindcss";
+
+/* ===========================================================================
+   STELLA — globals.css  ·  "Blueprint Bright" (LOCKED direction #2)
+   Token system authored in design/tokens.css (role-named, OKLCH-first), wired
+   here + base layer + the shared Swiss-drafting atoms (datum, dimension line,
+   GD&T frame, glass pill, eyebrow, spec table, reveal system).
+   =========================================================================== */
+
+/* Tailwind v4 theme — wire the self-hosted Geist fonts so Preflight + any
+   incidental utility resolves to the brand stack. Emitted to :root for bespoke CSS. */
+@theme inline {
+  --font-sans: var(--font-geist-sans), "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), "JetBrains Mono", ui-monospace, "SFMono-Regular", "Cascadia Code", monospace;
+}
+
+:root {
+  /* --- Brand palette (role-named; OKLCH, hex in comment) ------------------- */
+  --bg:           oklch(96.38% 0.0054 95.10);   /* #F4F3EF warm paper */
+  --surface:      oklch(98.50% 0.0041 91.45);   /* #FBFAF7 raised surface */
+  --surface-sunk: oklch(94.60% 0.0060 95.00);
+
+  --ink:          oklch(27.49% 0.0109 254.02);  /* #24282D graphite text */
+  --ink-soft:     oklch(47.58% 0.0184 257.24);  /* #565D67 muted (AA 5.99:1) */
+  --hub:          oklch(19.98% 0.0086 264.36);  /* #14161A near-black */
+
+  --accent:       oklch(55.25% 0.1829 261.45);  /* #2F6BDB blueprint-blue — FILLS/lines */
+  --accent-deep:  oklch(34.83% 0.1019 259.41);  /* #16386E navy — small accent TEXT/links */
+  --navy:         oklch(34.83% 0.1019 259.41);  /* #16386E dark spec-band ground */
+  --azure:        oklch(80.34% 0.0838 257.53);  /* #9DC1F5 schematic / on-navy text */
+  --grid:         oklch(92.32% 0.0180 261.34);  /* #DFE6F2 faint grid / hairline */
+  --steel:        oklch(84.28% 0.0089 247.93);  /* #C7CCD1 brushed steel */
+  --spark:        oklch(58.55% 0.2231 29.08);   /* #E2231A RARE red; supercar ONLY */
+
+  /* --- Semantic aliases ---------------------------------------------------- */
+  --text:           var(--ink);
+  --text-muted:     var(--ink-soft);
+  --text-on-accent: #ffffff;
+  --text-on-dark:   oklch(97.00% 0.004 95);
+  --link:           var(--accent-deep);
+  --link-hover:     var(--accent-deep); /* AA: small link text stays >=4.5:1; hover affordance is the underline */
+
+  /* --- Lines / borders / hairlines ---------------------------------------- */
+  --hairline-w:      1px;
+  --border:          var(--grid);
+  --border-strong:   color-mix(in oklab, var(--ink) 16%, transparent);
+  --border-soft:     color-mix(in oklab, var(--ink) 10%, transparent);
+  --rule-dim:        color-mix(in oklab, var(--accent) 55%, transparent);
+  --rule-dim-strong: var(--accent);
+  --datum-ink:       var(--accent-deep);
+
+  /* --- Engineering grid ---------------------------------------------------- */
+  --grid-line:    var(--grid);
+  --grid-unit:    32px;
+  --grid-unit-lg: 64px;
+
+  /* --- Restrained blueprint glass ----------------------------------------- */
+  --glass-fill:        oklch(97% 0.030 261 / 0.62);
+  --glass-fill-strong: oklch(55.25% 0.1829 261.45 / 0.92);
+  --glass-fill-nav:    oklch(97% 0.022 261 / 0.72);
+  --glass-border:      oklch(55.25% 0.1829 261.45 / 0.34);
+  --glass-hi:          oklch(100% 0 0 / 0.45);
+  --glass-blur:        14px;
+  --glass-blur-strong: 18px;
+
+  /* --- Type --------------------------------------------------------------- */
+  --text-2xs:  clamp(0.6875rem, 0.668rem + 0.083vw, 0.75rem);
+  --text-xs:   clamp(0.75rem,  0.726rem + 0.10vw, 0.8125rem);
+  --text-sm:   clamp(0.8125rem,0.78rem + 0.139vw, 0.9375rem);
+  --text-base: clamp(1rem,     0.965rem + 0.15vw, 1.0625rem);
+  --text-md:   clamp(1.125rem, 1.04rem + 0.36vw, 1.3125rem);
+  --text-lg:   clamp(1.375rem, 1.20rem + 0.74vw, 1.75rem);
+  --text-xl:   clamp(1.75rem,  1.45rem + 1.28vw, 2.375rem);
+  --text-2xl:  clamp(2.25rem,  1.70rem + 2.34vw, 3.25rem);
+  --text-3xl:  clamp(3rem,     2.10rem + 3.83vw, 4.75rem);
+  --text-4xl:  clamp(3.75rem,  2.20rem + 6.6vw, 6.75rem);
+
+  --leading-display: 1.02;
+  --leading-snug:    1.12;
+  --leading-normal:  1.5;
+  --leading-mono:    1.45;
+
+  --tracking-tight:  -0.02em;
+  --tracking-snug:   -0.01em;
+  --tracking-normal: 0em;
+  --tracking-wide:   0.08em;
+  --tracking-wider:  0.14em;
+
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  /* --- Spacing (8-pt) ----------------------------------------------------- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs:  0.75rem;
+  --space-sm:  1rem;
+  --space-md:  1.5rem;
+  --space-lg:  2rem;
+  --space-xl:  3rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-4xl: 8rem;
+  --space-5xl: 10rem;
+
+  --container-max: 1280px;
+  --gutter:        clamp(1rem, 4vw, 4rem);
+  --section-py:    clamp(4rem, 8vw, 8rem);
+  --section-py-lg: clamp(5rem, 10vw, 10rem);
+  --measure:       66ch;
+  --measure-mono:  78ch;
+
+  /* --- Radii (tight/technical, cap 8px) ----------------------------------- */
+  --radius-none: 0px;
+  --radius-xs:   2px;
+  --radius-sm:   4px;
+  --radius-md:   6px;
+  --radius-lg:   8px;
+
+  /* --- Elevation ---------------------------------------------------------- */
+  --shadow-xs:    0 1px 2px oklch(34.83% 0.1019 259.41 / 0.06);
+  --shadow-sm:    0 2px 8px oklch(34.83% 0.1019 259.41 / 0.08);
+  --shadow-md:    0 8px 24px oklch(34.83% 0.1019 259.41 / 0.10);
+  --shadow-lg:    0 16px 48px oklch(34.83% 0.1019 259.41 / 0.12);
+  --shadow-glass: 0 4px 16px oklch(34.83% 0.1019 259.41 / 0.12);
+
+  /* --- Motion ------------------------------------------------------------- */
+  --ease-technical: cubic-bezier(0.2, 0, 0, 1);
+  --ease-draw:      cubic-bezier(0.6, 0.04, 0.2, 1);
+  --ease-out:       cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast:  120ms;
+  --dur:       220ms;
+  --dur-slow:  420ms;
+  --dur-draw:  900ms;
+
+  /* --- Z layers ----------------------------------------------------------- */
+  --z-grid:    0;
+  --z-base:    1;
+  --z-hud:     20;
+  --z-nav:     50;
+  --z-overlay: 80;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0.01ms;
+    --dur:      0.01ms;
+    --dur-slow: 0.01ms;
+    --dur-draw: 0.01ms;
+  }
+}
+
+/* ===========================================================================
+   Base layer
+   =========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: auto; /* Lenis owns smooth scroll */
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--bg);
+  /* faint engineering grid — paper underlay; covered by navy band / images */
+  background-image:
+    linear-gradient(to right,  var(--grid-line) var(--hairline-w), transparent var(--hairline-w)),
+    linear-gradient(to bottom, var(--grid-line) var(--hairline-w), transparent var(--hairline-w));
+  background-size: var(--grid-unit) var(--grid-unit);
+  background-position: center top;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1;
+  overflow-x: hidden;
+}
+
+::selection { background: color-mix(in oklab, var(--accent) 22%, transparent); color: var(--ink); }
+
+h1, h2, h3, h4, p, figure, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+img, picture, svg, canvas { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+/* Tabular numerals everywhere numbers are read as data */
+.mono, .spec-table, .ticker, .dim-label, [data-mono] {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* keyboard skip link — off-screen until focused */
+.skip-link {
+  position: fixed;
+  inset-block-start: var(--space-sm);
+  inset-inline-start: var(--space-sm);
+  z-index: var(--z-overlay);
+  padding: var(--space-2xs) var(--space-sm);
+  background: var(--surface);
+  border: var(--hairline-w) solid var(--accent);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--accent-deep);
+  transform: translateY(-200%);
+  transition: transform var(--dur) var(--ease-technical);
+}
+.skip-link:focus { transform: translateY(0); }
+
+/* ===========================================================================
+   Layout primitives
+   =========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.container--wide { max-width: 1440px; }
+
+.section { position: relative; z-index: var(--z-base); padding-block: var(--section-py); }
+.section--flush { padding-block: 0; }
+
+/* page wrapper sits above the body grid */
+.page { position: relative; z-index: var(--z-base); }
+
+/* ===========================================================================
+   Swiss-drafting atoms (shared component library — build once, reuse)
+   =========================================================================== */
+
+/* 1. Datum mark — small square with a letter */
+.datum {
+  display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 1.55em; block-size: 1.55em;
+  border: var(--hairline-w) solid var(--datum-ink);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.78em; font-weight: var(--weight-medium);
+  color: var(--datum-ink);
+  line-height: 1; letter-spacing: 0;
+}
+.datum--dark { border-color: var(--azure); color: var(--azure); }
+
+/* 2. Eyebrow — mono uppercase label */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--accent-deep);
+  font-weight: var(--weight-medium);
+}
+.eyebrow--dark { color: var(--azure); }
+.eyebrow--muted { color: var(--ink-soft); }
+
+/* mono label / spec text */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.mono-spec {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3. GD&T feature-control frame */
+.gd-frame {
+  display: inline-flex; align-items: stretch;
+  border: var(--hairline-w) solid var(--datum-ink);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--datum-ink);
+  line-height: 1;
+  background: color-mix(in oklab, var(--surface) 80%, transparent);
+}
+.gd-frame > span { padding: 0.35em 0.5em; display: inline-flex; align-items: center; }
+.gd-frame > span + span { border-inline-start: var(--hairline-w) solid var(--datum-ink); }
+
+/* 5. Mono spec table */
+.spec-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); }
+.spec-table tr { border-block-end: var(--hairline-w) solid var(--border); }
+.spec-table tr:last-child { border-block-end: none; }
+.spec-table th, .spec-table td {
+  text-align: start; padding-block: 0.5em; font-weight: var(--weight-regular);
+  font-size: var(--text-2xs); letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.spec-table th { color: var(--ink-soft); text-transform: uppercase; letter-spacing: var(--tracking-wide); }
+.spec-table td { color: var(--ink); text-align: end; }
+
+/* 6. Buttons / pills */
+.btn {
+  --_pad-y: 0.7em; --_pad-x: 1.15em;
+  position: relative;
+  display: inline-flex; align-items: center; gap: var(--space-2xs);
+  padding: var(--_pad-y) var(--_pad-x);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.02em;
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  transition: transform var(--dur) var(--ease-technical),
+              background-color var(--dur) var(--ease-technical),
+              border-color var(--dur) var(--ease-technical),
+              box-shadow var(--dur) var(--ease-technical);
+  will-change: transform;
+}
+.btn:active { transform: translateY(1px); }
+
+.btn--primary {
+  background: var(--glass-fill-strong);
+  -webkit-backdrop-filter: blur(var(--glass-blur-strong)) saturate(1.15);
+  backdrop-filter: blur(var(--glass-blur-strong)) saturate(1.15);
+  border: var(--hairline-w) solid var(--glass-border);
+  color: var(--text-on-accent);
+  box-shadow: inset 0 1px 0 var(--glass-hi), var(--shadow-glass);
+}
+.btn--primary:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 var(--glass-hi), var(--shadow-md); }
+
+.btn--ghost {
+  background: color-mix(in oklab, var(--surface) 50%, transparent);
+  border: var(--hairline-w) solid var(--border-strong);
+  color: var(--ink);
+}
+.btn--ghost:hover { border-color: var(--accent); color: var(--accent-deep); transform: translateY(-1px); }
+
+.btn--link {
+  padding: 0; border-radius: 0; background: none;
+  color: var(--link); gap: var(--space-3xs);
+}
+.btn--link .btn__arrow { transition: transform var(--dur) var(--ease-technical); }
+.btn--link:hover { color: var(--link-hover); text-decoration: underline; }
+.btn--link:hover .btn__arrow { transform: translateX(3px); }
+
+/* glass surface (nav, HUD panels) */
+.glass {
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.1);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.1);
+  border: var(--hairline-w) solid var(--glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 1px 0 var(--glass-hi), var(--shadow-glass);
+}
+
+/* 2/8. Dimension line — horizontal hairline accent rule with end ticks + value */
+.dim-line {
+  --_tick: 7px;
+  position: relative;
+  height: var(--_tick);
+  display: flex; align-items: center;
+}
+.dim-line::before { /* the rule */
+  content: ""; position: absolute; inset-inline: 0; top: 50%;
+  height: var(--hairline-w); background: var(--rule-dim);
+  transform: scaleX(var(--draw, 1)); transform-origin: left center;
+}
+.dim-line::after { /* end ticks via box-shadow on a zero element */
+  content: ""; position: absolute; left: 0; right: 0; top: 50%;
+  transform: translateY(-50%);
+  border-inline: var(--hairline-w) solid var(--rule-dim);
+  height: var(--_tick);
+  opacity: var(--draw, 1);
+}
+.dim-line__value {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--bg);
+  padding-inline: 0.6em;
+  font-family: var(--font-mono); font-size: var(--text-2xs);
+  color: var(--accent-deep); letter-spacing: var(--tracking-wide);
+  font-variant-numeric: tabular-nums;
+}
+
+/* color-chip legend */
+.legend { display: flex; gap: var(--space-md); flex-wrap: wrap; }
+.legend__item { display: inline-flex; align-items: center; gap: var(--space-2xs); }
+.legend__chip { inline-size: 1.4em; block-size: 1.4em; border-radius: var(--radius-xs); box-shadow: var(--shadow-inset-hairline, inset 0 0 0 1px var(--border-soft)); }
+.legend__hex { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--ink-soft); letter-spacing: 0.02em; }
+
+/* ===========================================================================
+   Reveal system — progressive enhancement.
+   Hidden state ONLY when JS marked body.motion-ready AND motion is allowed.
+   No-JS / reduced-motion => fully visible.
+   =========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  body.motion-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  body.motion-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  body.motion-ready [data-reveal="fade"] { transform: none; }
+  body.motion-ready [data-reveal="scale-x"] {
+    opacity: 1; transform: scaleX(0); transform-origin: left center;
+  }
+  body.motion-ready [data-reveal="scale-x"].is-visible { transform: scaleX(1); }
+}
+
+/* draw-in for SVG-child dimension lines via transform (compositor-safe) */
+.draw-x { transform: scaleX(0); transform-origin: var(--draw-origin, left center); transform-box: fill-box; }
+.draw-y { transform: scaleY(0); transform-origin: var(--draw-origin, center top); transform-box: fill-box; }
+@media (prefers-reduced-motion: no-preference) {
+  body.motion-ready .is-visible .draw-x,
+  body.motion-ready .is-visible.draw-x { transition: transform var(--dur-draw) var(--ease-draw); transition-delay: var(--draw-delay, 0ms); }
+  body.motion-ready .is-visible .draw-y,
+  body.motion-ready .is-visible.draw-y { transition: transform var(--dur-draw) var(--ease-draw); transition-delay: var(--draw-delay, 0ms); }
+}
+.is-visible .draw-x, .is-visible.draw-x { transform: scaleX(1); }
+.is-visible .draw-y, .is-visible.draw-y { transform: scaleY(1); }
+.draw-fade { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  body.motion-ready .is-visible .draw-fade { transition: opacity var(--dur-slow) var(--ease-out); transition-delay: var(--draw-delay, 0ms); }
+}
+.is-visible .draw-fade { opacity: 1; }
+
+/* When JS is off or reduced-motion: everything visible, no draw transforms */
+.draw-x, .draw-y { } /* default scale handled above only under motion-ready */
+body:not(.motion-ready) .draw-x,
+body:not(.motion-ready) .draw-y { transform: none; }
+body:not(.motion-ready) .draw-fade { opacity: 1; }

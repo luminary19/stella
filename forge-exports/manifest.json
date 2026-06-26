@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "brake-caliper",
+    "glb": "brake-caliper.glb",
+    "poster": "brake-caliper-poster.webp",
+    "clips": ["Run", "Explode"],
+    "tris": 13056,
+    "bbox": [0.36, 0.383, 0.104],
+    "sizeMB": 0.12
+  },
+  {
+    "slug": "coilover",
+    "glb": "coilover.glb",
+    "poster": "coilover-poster.webp",
+    "clips": ["Run", "Explode"],
+    "tris": 8762,
+    "bbox": [0.112, 0.352, 0.112],
+    "sizeMB": 0.11
+  },
+  {
+    "slug": "turbocharger",
+    "glb": "turbocharger.glb",
+    "poster": "turbocharger-poster.webp",
+    "clips": ["Run", "Explode"],
+    "tris": 4802,
+    "bbox": [0.319, 0.167, 0.196],
+    "sizeMB": 0.05
+  },
+  {
+    "slug": "gearbox",
+    "glb": "gearbox.glb",
+    "poster": "gearbox-poster.webp",
+    "clips": ["Run", "Explode"],
+    "tris": 2816,
+    "bbox": [0.105, 0.198, 0.222],
+    "sizeMB": 0.04
+  },
+  {
+    "slug": "v12-engine",
+    "glb": "v12-engine.glb",
+    "poster": "v12-engine-poster.webp",
+    "clips": ["Run", "Explode"],
+    "tris": 34756,
+    "bbox": [0.45, 0.34, 0.30],
+    "sizeMB": 0.31
+  }
+]

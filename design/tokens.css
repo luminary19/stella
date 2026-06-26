@@ -1,0 +1,183 @@
+/* ===========================================================================
+   STELLA — Design Tokens  ·  "Blueprint Bright" (LOCKED direction #2)
+   ---------------------------------------------------------------------------
+   Source of truth for the visual system. Role-named, OKLCH-first.
+   Derived from .atelier/moodboards/chosen-reference.png + the LOCKED STYLE SPEC.
+   build-engineer wires these into app/globals.css (Tailwind v4 @theme -> shadcn
+   vars). Tokens are named by ROLE, never by appearance; the body ground is chosen
+   deliberately (warm off-white #F4F3EF) per the LOCKED direction, exposed as --bg.
+
+   World: warm paper-white, blueprint-blue drafting overlays, half-wireframe /
+   half-photoreal parts, monospace specs, faint engineering grid, calm space.
+
+   A11y note (computed, not assumed — sRGB WCAG 2.x):
+     ink   #24282D on paper  = 13.35:1   AAA body
+     hub   #14161A on paper  = 16.31:1   AAA
+     navy  #16386E on paper  = 10.36:1   AAA  -> small accent text + links
+     accent#2F6BDB on paper  =  4.45:1   FAILS AA(4.5) for small text  ✗
+     accent#2F6BDB on surface=  4.74:1   passes AA on the lighter surface only
+     white #FFFFFF on accent =  4.94:1   AA  -> button labels OK on SOLID accent
+     ink-soft #565D67 on paper= 5.99:1   AA  -> muted captions/secondary
+     azure #9DC1F5 on navy    =  6.24:1   AA  -> labels on the dark spec band
+     azure / steel / grid on paper = ~1.1–1.7:1  -> DECORATIVE ONLY, never text
+   => THE ACCENT IS SPLIT: --accent (fills/large/icons/dimension lines) vs
+      --accent-deep (=navy) for any small accent TEXT or link. See below.
+   =========================================================================== */
+
+:root {
+  /* --- Brand palette (raw, role-named; OKLCH primary, hex in comment) ------ */
+  --bg:           oklch(96.38% 0.0054 95.10);   /* #F4F3EF warm paper — page ground   */
+  --surface:      oklch(98.50% 0.0041 91.45);   /* #FBFAF7 raised surface — cards/panels */
+  --surface-sunk: oklch(94.60% 0.0060 95.00);   /* slightly recessed wells / insets    */
+
+  --ink:          oklch(27.49% 0.0109 254.02);  /* #24282D graphite — primary text     */
+  --ink-soft:     oklch(47.58% 0.0184 257.24);  /* #565D67 muted text (AA 5.99:1)       */
+  --hub:          oklch(19.98% 0.0086 264.36);  /* #14161A near-black — max-contrast hub */
+
+  --accent:       oklch(55.25% 0.1829 261.45);  /* #2F6BDB blueprint-blue — FILLS/lines */
+  --accent-deep:  oklch(34.83% 0.1019 259.41);  /* #16386E navy — small accent TEXT/links (AA) */
+  --navy:         oklch(34.83% 0.1019 259.41);  /* #16386E — dark ground (spec band)    */
+  --azure:        oklch(80.34% 0.0838 257.53);  /* #9DC1F5 — light schematic / on-navy text */
+  --grid:         oklch(92.32% 0.0180 261.34);  /* #DFE6F2 — faint grid / hairline rule */
+  --steel:        oklch(84.28% 0.0089 247.93);  /* #C7CCD1 — brushed-steel surfaces     */
+  --spark:        oklch(58.55% 0.2231 29.08);   /* #E2231A — RARE red; SUPERCAR imagery ONLY */
+
+  /* --- Semantic aliases (use these in components, not the raw names) ------- */
+  --text:         var(--ink);
+  --text-muted:   var(--ink-soft);
+  --text-faint:   color-mix(in oklab, var(--ink-soft) 78%, var(--bg));  /* still verify >=4.5 on use */
+  --text-on-accent: #ffffff;                    /* 4.94:1 on SOLID --accent — AA      */
+  --text-on-dark:   oklch(97.00% 0.004 95);     /* near-white on --navy band          */
+  --link:         var(--accent-deep);           /* navy — AA for inline link text     */
+  --link-hover:   var(--accent);                /* brightens to blueprint-blue on hover */
+
+  /* --- Lines, borders, hairlines (the Swiss drafting language) ------------- */
+  --hairline-w:   1px;
+  --border:       var(--grid);                                   /* faint structural divider   */
+  --border-soft:  color-mix(in oklab, var(--ink) 10%, transparent);
+  --rule-dim:     color-mix(in oklab, var(--accent) 55%, transparent); /* blueprint dimension line */
+  --rule-dim-strong: var(--accent);                              /* active/drawn dimension line */
+  --datum-ink:    var(--accent-deep);                            /* boxed datum marks / GD&T   */
+
+  /* --- Engineering grid (signature background) ----------------------------- */
+  --grid-line:    var(--grid);
+  --grid-unit:    32px;     /* base module — also the layout baseline rhythm */
+  --grid-unit-lg: 64px;
+  /* recipe:
+     background-image:
+       linear-gradient(to right,  var(--grid-line) var(--hairline-w), transparent var(--hairline-w)),
+       linear-gradient(to bottom, var(--grid-line) var(--hairline-w), transparent var(--hairline-w));
+     background-size: var(--grid-unit) var(--grid-unit);  (keep opacity faint ~0.5) */
+
+  /* --- Restrained blueprint glass (primary buttons/pills + a few HUD panels) */
+  --glass-fill:        oklch(97% 0.030 261 / 0.62);   /* frosted blue-tinted light pane (nav/HUD) */
+  --glass-fill-strong: oklch(55.25% 0.1829 261.45 / 0.92); /* primary CTA — keep high opacity for AA */
+  --glass-border:      oklch(55.25% 0.1829 261.45 / 0.34);
+  --glass-hi:          oklch(100% 0 0 / 0.45);         /* top inner-highlight on glass */
+  --glass-blur:        14px;
+  --glass-blur-strong: 18px;
+  /* glass recipe: background:var(--glass-fill); backdrop-filter:blur(var(--glass-blur)) saturate(1.1);
+     border:var(--hairline-w) solid var(--glass-border); border-radius:var(--radius-md);
+     box-shadow: inset 0 1px 0 var(--glass-hi), var(--shadow-glass);
+     PRIMARY CTA: use --glass-fill-strong + --text-on-accent (label stays AA). */
+
+  /* --- Typography: grotesque sans (display/UI) + mono (ALL data/specs) ----- */
+  --font-sans: "Geist Sans", "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, "SFMono-Regular", "Cascadia Code", monospace;
+
+  /* Fluid modular scale (root 16px; min ~375px viewport -> max ~1440px).
+     Sans drives display/headings; mono drives eyebrows, specs, labels, numbers. */
+  --text-2xs:  clamp(0.6875rem, 0.668rem + 0.083vw, 0.75rem);   /* 11 -> 12  mono legend/fineprint */
+  --text-xs:   clamp(0.75rem,  0.726rem + 0.10vw, 0.8125rem);   /* 12 -> 13  mono eyebrow/label    */
+  --text-sm:   clamp(0.8125rem,0.78rem + 0.139vw, 0.9375rem);   /* 13 -> 15  caption/secondary     */
+  --text-base: clamp(1rem,     0.965rem + 0.15vw, 1.0625rem);   /* 16 -> 17  body                  */
+  --text-md:   clamp(1.125rem, 1.04rem + 0.36vw, 1.3125rem);    /* 18 -> 21  lead/intro            */
+  --text-lg:   clamp(1.375rem, 1.20rem + 0.74vw, 1.75rem);      /* 22 -> 28  card title / sub-head  */
+  --text-xl:   clamp(1.75rem,  1.45rem + 1.28vw, 2.375rem);     /* 28 -> 38  section headline       */
+  --text-2xl:  clamp(2.25rem,  1.70rem + 2.34vw, 3.25rem);      /* 36 -> 52  big section / metric   */
+  --text-3xl:  clamp(3rem,     2.10rem + 3.83vw, 4.75rem);      /* 48 -> 76  display                */
+  --text-4xl:  clamp(3.75rem,  2.20rem + 6.6vw, 6.75rem);       /* 60 -> 108 hero "Built to spec."  */
+
+  --leading-display: 1.02;
+  --leading-snug:    1.12;
+  --leading-normal:  1.5;
+  --leading-mono:    1.45;
+
+  --tracking-tight:  -0.02em;   /* large display */
+  --tracking-snug:   -0.01em;   /* headings      */
+  --tracking-normal: 0em;
+  --tracking-wide:   0.08em;    /* mono UPPER eyebrows/labels */
+  --tracking-wider:  0.14em;    /* tiny caps / datum labels   */
+
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  /* --- Spacing: 8-pt scale (4px half-step at the base) --------------------- */
+  --space-3xs: 0.25rem;   /*  4 */
+  --space-2xs: 0.5rem;    /*  8 */
+  --space-xs:  0.75rem;   /* 12 */
+  --space-sm:  1rem;      /* 16 */
+  --space-md:  1.5rem;    /* 24 */
+  --space-lg:  2rem;      /* 32 */
+  --space-xl:  3rem;      /* 48 */
+  --space-2xl: 4rem;      /* 64 */
+  --space-3xl: 6rem;      /* 96 */
+  --space-4xl: 8rem;      /* 128 */
+  --space-5xl: 10rem;     /* 160 */
+
+  /* Layout rhythm */
+  --container-max: 1280px;
+  --gutter:        clamp(1rem, 4vw, 4rem);        /* page side padding */
+  --section-py:    clamp(4rem, 8vw, 8rem);        /* vertical section padding */
+  --section-py-lg: clamp(5rem, 10vw, 10rem);      /* hero / featured */
+  --measure:       66ch;                          /* body line length */
+  --measure-mono:  78ch;                          /* spec-table line length */
+
+  /* --- Radii: tight + technical (nothing pillowy; cap at 8px) -------------- */
+  --radius-none: 0px;
+  --radius-xs:   2px;     /* chips, tags, datum boxes */
+  --radius-sm:   4px;     /* cards */
+  --radius-md:   6px;     /* buttons, pills, panels   */
+  --radius-lg:   8px;     /* viewport / HUD container  */
+
+  /* --- Elevation: restrained, cool navy-tinted (paper world is near-flat) -- */
+  --shadow-xs:    0 1px 2px oklch(34.83% 0.1019 259.41 / 0.06);
+  --shadow-sm:    0 2px 8px oklch(34.83% 0.1019 259.41 / 0.08);
+  --shadow-md:    0 8px 24px oklch(34.83% 0.1019 259.41 / 0.10);
+  --shadow-lg:    0 16px 48px oklch(34.83% 0.1019 259.41 / 0.12);
+  --shadow-glass: 0 4px 16px oklch(34.83% 0.1019 259.41 / 0.12);
+  --shadow-inset-hairline: inset 0 0 0 var(--hairline-w) var(--border);
+
+  /* --- Motion: precise technical ease + dimension-line draw-in ------------- */
+  --ease-technical: cubic-bezier(0.2, 0, 0, 1);      /* crisp decelerate — UI snaps   */
+  --ease-draw:      cubic-bezier(0.6, 0.04, 0.2, 1); /* confident draw for dimension lines / stroke-dashoffset */
+  --ease-out:       cubic-bezier(0.16, 1, 0.3, 1);   /* expressive reveal (assembly-on-scroll) */
+
+  --dur-fast:  120ms;
+  --dur:       220ms;
+  --dur-slow:  420ms;
+  --dur-draw:  900ms;   /* dimension lines / leader draw-in */
+
+  /* --- Z layers ----------------------------------------------------------- */
+  --z-grid:    0;
+  --z-base:    1;
+  --z-hud:     20;
+  --z-nav:     50;
+  --z-overlay: 80;
+}
+
+/* Reduced-motion: collapse draw-in + reveals (respected by every animation). */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0.01ms;
+    --dur:      0.01ms;
+    --dur-slow: 0.01ms;
+    --dur-draw: 0.01ms;
+  }
+}
+
+/* NOTE: this is a bright paper-world marketing page — no dark theme is in scope.
+   The one dark moment (the spec band) is a LOCAL navy ground using --navy +
+   --text-on-dark / --azure, not a global color-scheme switch. */

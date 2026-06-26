@@ -1,0 +1,124 @@
+.footer {
+  position: relative;
+  padding-block: clamp(var(--space-2xl), 6vw, var(--space-4xl)) var(--space-xl);
+}
+
+.topRule {
+  width: 100%;
+  margin-block-end: clamp(var(--space-xl), 4vw, var(--space-3xl));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.2fr 2fr 1fr;
+  gap: clamp(var(--space-xl), 4vw, var(--space-3xl));
+  align-items: start;
+}
+
+/* ---- brand --------------------------------------------------------------*/
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+.wordmark {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+.tagline {
+  margin-block-start: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-soft);
+  max-width: 20rem;
+}
+
+/* ---- link columns -------------------------------------------------------*/
+.cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+.colHead {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--accent-deep);
+  margin-block-end: var(--space-sm);
+}
+.colList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+.colLink {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--link);
+  transition: color var(--dur) var(--ease-technical);
+}
+.colLink:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+/* ---- cta ---------------------------------------------------------------*/
+.ctaCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+.ctaNote {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-soft);
+}
+
+/* ---- baseline row -------------------------------------------------------*/
+.baseline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+  margin-block-start: clamp(var(--space-xl), 4vw, var(--space-3xl));
+  padding-block-start: var(--space-lg);
+  border-block-start: var(--hairline-w) solid var(--border);
+}
+.fine {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  color: var(--ink-soft);
+}
+.legend {
+  gap: var(--space-md);
+}
+.legendName {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+/* ---- responsive ---------------------------------------------------------*/
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl) var(--space-xl);
+  }
+  .ctaCol {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+  .cols { grid-template-columns: repeat(2, 1fr); gap: var(--space-lg) var(--space-md); }
+  .baseline { flex-direction: column; align-items: flex-start; gap: var(--space-md); }
+}

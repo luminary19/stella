@@ -1,0 +1,89 @@
+.section {
+  position: relative;
+  padding-block: var(--space-2xl);
+}
+
+.media {
+  position: relative;
+  width: 100%;
+  height: clamp(420px, 68vh, 760px);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: var(--hairline-w) solid var(--border-strong);
+  isolation: isolate;
+}
+.img {
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+/* light, paper-tinted scrim (NOT a dark glow) — anchored lower-left for the caption */
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      to top right,
+      color-mix(in oklab, var(--bg) 93%, transparent) 0%,
+      color-mix(in oklab, var(--bg) 60%, transparent) 30%,
+      color-mix(in oklab, var(--bg) 22%, transparent) 48%,
+      transparent 62%
+    );
+}
+
+/* glass spec tag, top-right */
+.tag {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: var(--space-lg);
+  inset-inline-end: var(--space-lg);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs) var(--space-sm);
+}
+.tagText {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--accent-deep);
+}
+
+/* lower-left caption over the light scrim (dark ink reads on the paper tint) */
+.copy {
+  position: absolute;
+  z-index: 3;
+  inset-block-end: clamp(var(--space-lg), 5vw, var(--space-2xl));
+  inset-inline-start: clamp(var(--space-lg), 5vw, var(--space-2xl));
+  max-width: min(34rem, 80%);
+}
+.lead {
+  font-family: var(--font-sans);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-snug);
+  line-height: var(--leading-snug);
+  color: var(--ink);
+}
+.sub {
+  margin-block-start: var(--space-2xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+
+/* hairline dimension line framing the bottom of the frame */
+.dimH {
+  position: absolute;
+  z-index: 3;
+  inset-block-end: var(--space-md);
+  inset-inline-end: clamp(var(--space-lg), 5vw, var(--space-2xl));
+  width: clamp(120px, 22vw, 240px);
+}
+
+@media (max-width: 560px) {
+  .tag { inset-block-start: var(--space-md); inset-inline-end: var(--space-md); }
+  .dimH { display: none; }
+}

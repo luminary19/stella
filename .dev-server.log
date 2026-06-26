@@ -1,0 +1,11 @@
+
+> stella@0.1.0 dev
+> next dev -p 3210
+
+▲ Next.js 16.2.9 (Turbopack)
+- Local:         http://localhost:3210
+- Network:       http://192.168.1.8:3210
+✓ Ready in 701ms
+
+ GET / 200 in 822ms (next.js: 248ms, application-code: 574ms)
+[?25h

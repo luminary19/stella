@@ -1,0 +1,262 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "STELLA — home" [ref=e5] [cursor=pointer]:
+        - /url: "#top"
+        - generic [ref=e6]: A
+        - generic [ref=e7]: STELLA
+      - button "Open menu" [ref=e8] [cursor=pointer]
+  - main [ref=e11]:
+    - region "Built to spec." [ref=e12]:
+      - generic [ref=e13]:
+        - figure [ref=e14]:
+          - img "Cross-drilled brake rotor — left half blueprint wireframe, right half photoreal brushed steel." [ref=e16]
+          - img "Cross-drilled brake rotor, drawn half as a blueprint wireframe and half as a photoreal render, annotated with engineering dimensions."
+        - generic [ref=e17]:
+          - heading "Built to spec." [level=1] [ref=e18]
+          - paragraph [ref=e19]: Precision machined car parts, drawn and built to tolerance.
+          - generic [ref=e20]:
+            - link "Explore the parts" [ref=e21] [cursor=pointer]:
+              - /url: "#parts"
+            - link "Watch a demo" [ref=e22] [cursor=pointer]:
+              - /url: "#demo"
+    - region "Five mechanisms, drawn and built." [ref=e23]:
+      - generic [ref=e24]:
+        - paragraph [ref=e25]: 05 PARTS
+        - generic [ref=e26]:
+          - heading "Five mechanisms, drawn and built." [level=2] [ref=e27]:
+            - text: Five mechanisms,
+            - text: drawn and built.
+          - paragraph [ref=e28]: Each part runs and explodes in the browser.
+        - generic [ref=e30]: "05"
+        - list [ref=e31]:
+          - listitem [ref=e32]:
+            - button "V12 ENGINE 6.5L · 65° Open demo" [ref=e33] [cursor=pointer]:
+              - generic [ref=e34]: "01"
+              - img [ref=e36]
+              - generic [ref=e51]:
+                - generic [ref=e52]: V12 ENGINE
+                - generic [ref=e53]: 6.5L · 65°
+                - generic [ref=e54]:
+                  - text: Open demo
+                  - img [ref=e55]
+          - listitem [ref=e57]:
+            - button "BRAKE CALIPER 6-piston monobloc Open demo" [ref=e58] [cursor=pointer]:
+              - generic [ref=e59]: "02"
+              - img [ref=e61]
+              - generic [ref=e87]:
+                - generic [ref=e88]: BRAKE CALIPER
+                - generic [ref=e89]: 6-piston monobloc
+                - generic [ref=e90]:
+                  - text: Open demo
+                  - img [ref=e91]
+          - listitem [ref=e93]:
+            - button "TURBOCHARGER twin-scroll · 18,000 rpm Open demo" [ref=e94] [cursor=pointer]:
+              - generic [ref=e95]: "03"
+              - img [ref=e97]
+              - generic [ref=e114]:
+                - generic [ref=e115]: TURBOCHARGER
+                - generic [ref=e116]: twin-scroll · 18,000 rpm
+                - generic [ref=e117]:
+                  - text: Open demo
+                  - img [ref=e118]
+          - listitem [ref=e120]:
+            - button "GEARBOX 8-speed DCT Open demo" [ref=e121] [cursor=pointer]:
+              - generic [ref=e122]: "04"
+              - img [ref=e124]
+              - generic [ref=e155]:
+                - generic [ref=e156]: GEARBOX
+                - generic [ref=e157]: 8-speed DCT
+                - generic [ref=e158]:
+                  - text: Open demo
+                  - img [ref=e159]
+          - listitem [ref=e161]:
+            - button "COILOVER 2-way adjustable Open demo" [ref=e162] [cursor=pointer]:
+              - generic [ref=e163]: "05"
+              - img [ref=e165]
+              - generic [ref=e173]:
+                - generic [ref=e174]: COILOVER
+                - generic [ref=e175]: 2-way adjustable
+                - generic [ref=e176]:
+                  - text: Open demo
+                  - img [ref=e177]
+    - region "Interactive part viewer" [ref=e179]:
+      - generic [ref=e182]:
+        - generic [ref=e183]:
+          - generic [ref=e184]: LIVE DEMO
+          - paragraph [ref=e185]: Rotate it. Explode it. Run the mechanism.
+        - group "BRAKE CALIPER interactive 3D demo. Use the controls below to explode, run and toggle the blueprint view." [ref=e186]:
+          - generic [ref=e187]:
+            - img "BRAKE CALIPER blueprint poster" [ref=e188]
+            - button "Load interactive 3D" [ref=e190] [cursor=pointer]
+          - generic:
+            - generic:
+              - generic: Ø348.0 rotor dia
+            - generic:
+              - generic: 6-PISTON
+            - generic:
+              - generic: "0.02"
+              - generic: A
+            - generic: A
+          - generic [ref=e191]:
+            - generic "Explode" [ref=e193]
+            - button "Run mechanism" [ref=e197] [cursor=pointer]:
+              - img [ref=e198]
+            - generic [ref=e201]:
+              - switch "Blueprint" [checked] [ref=e202] [cursor=pointer]
+              - checkbox [checked]
+    - region "Held to one hundredth of a millimetre" [ref=e204]:
+      - generic [ref=e205]:
+        - generic [ref=e206]:
+          - paragraph [ref=e207]: 02 PROCESS
+          - heading "Held to one hundredth of a millimetre" [level=2] [ref=e209]
+          - generic [ref=e210]:
+            - generic [ref=e211]:
+              - generic [ref=e212]: 5-AXIS CNC
+              - generic [ref=e213]: Simultaneous milling
+            - generic [ref=e214]:
+              - generic [ref=e215]: TOLERANCE
+              - generic [ref=e216]: ±0.01 mm
+            - generic [ref=e217]:
+              - generic [ref=e218]: MATERIALS
+              - generic [ref=e219]: Billet alloy & titanium
+            - generic [ref=e220]:
+              - generic [ref=e221]: FINISHING
+              - generic [ref=e222]: Anodize · DLC · bead-blast
+          - generic [ref=e223]:
+            - table [ref=e224]:
+              - rowgroup [ref=e225]:
+                - row "UNITS MM" [ref=e226]:
+                  - rowheader "UNITS" [ref=e227]
+                  - cell "MM" [ref=e228]
+                - row "TOLERANCE ISO 2768-mK" [ref=e229]:
+                  - rowheader "TOLERANCE" [ref=e230]
+                  - cell "ISO 2768-mK" [ref=e231]
+                - row "SURFACE Ra 0.8 µm" [ref=e232]:
+                  - rowheader "SURFACE" [ref=e233]
+                  - cell "Ra 0.8 µm" [ref=e234]
+                - row "METHOD CNC MACHINED" [ref=e235]:
+                  - rowheader "METHOD" [ref=e236]
+                  - cell "CNC MACHINED" [ref=e237]
+            - paragraph [ref=e238]:
+              - generic [ref=e239]: A
+              - text: PRIMARY MOUNTING FACE
+        - figure [ref=e240]:
+          - generic [ref=e241]:
+            - img "Precision-machined automotive parts in billet metal and brushed steel, arranged on a bright surface." [ref=e242]
+            - generic [ref=e244]: Ø420.0
+          - generic [ref=e246]: "648.0"
+    - region "BY THE NUMBERS" [ref=e247]:
+      - generic [ref=e248]:
+        - paragraph [ref=e249]: BY THE NUMBERS
+        - generic [ref=e250]:
+          - generic [ref=e251]:
+            - generic [ref=e253]: "50.00"
+            - generic [ref=e254]: ±0.01 mm
+            - generic [ref=e255]: TOLERANCE
+            - generic [ref=e256]: GD&T ISO 1101
+          - generic [ref=e257]:
+            - generic [ref=e259]: "5.00"
+            - generic [ref=e260]: 5-AXIS
+            - generic [ref=e261]: MACHINING
+            - generic [ref=e262]: CAPABILITY ISO 230-1
+          - generic [ref=e263]:
+            - generic [ref=e265]: "18.0"
+            - generic [ref=e266]: 18,000
+            - generic [ref=e267]: RPM TESTED
+            - generic [ref=e268]: TEST METHOD ISO 1940-1
+          - generic [ref=e269]:
+            - generic [ref=e271]: "100"
+            - generic [ref=e272]: 100%
+            - generic [ref=e273]: INSPECTED
+            - generic [ref=e274]: QA STANDARD ISO 9001
+    - region "Performance" [ref=e275]:
+      - generic [ref=e276]:
+        - img "A red mid-engine supercar on a race track, graded bright and cool to sit against the paper-white site." [ref=e277]
+        - generic [ref=e279]:
+          - generic [ref=e280]: STELLA SPEC
+          - generic [ref=e281]: A
+        - generic [ref=e282]:
+          - paragraph [ref=e283]: The parts behind the performance
+          - paragraph [ref=e284]: Trusted by racing teams and supercar owners
+  - contentinfo "STELLA — home" [ref=e285]:
+    - generic [ref=e286]:
+      - generic [ref=e288]: "1440"
+      - generic [ref=e289]:
+        - generic [ref=e290]:
+          - link "STELLA — home" [ref=e291] [cursor=pointer]:
+            - /url: "#top"
+            - generic [ref=e292]: A
+            - generic [ref=e293]: STELLA
+          - paragraph [ref=e294]: Precision automotive mechanics.
+        - navigation "Footer" [ref=e295]:
+          - generic [ref=e296]:
+            - paragraph [ref=e297]: PARTS
+            - list [ref=e298]:
+              - listitem [ref=e299]:
+                - link "Engine" [ref=e300] [cursor=pointer]:
+                  - /url: "#parts"
+              - listitem [ref=e301]:
+                - link "Caliper" [ref=e302] [cursor=pointer]:
+                  - /url: "#parts"
+              - listitem [ref=e303]:
+                - link "Turbo" [ref=e304] [cursor=pointer]:
+                  - /url: "#parts"
+              - listitem [ref=e305]:
+                - link "Gearbox" [ref=e306] [cursor=pointer]:
+                  - /url: "#parts"
+              - listitem [ref=e307]:
+                - link "Coilover" [ref=e308] [cursor=pointer]:
+                  - /url: "#parts"
+          - generic [ref=e309]:
+            - paragraph [ref=e310]: SHOP
+            - list [ref=e311]:
+              - listitem [ref=e312]:
+                - link "Process" [ref=e313] [cursor=pointer]:
+                  - /url: "#process"
+              - listitem [ref=e314]:
+                - link "Materials" [ref=e315] [cursor=pointer]:
+                  - /url: "#process"
+              - listitem [ref=e316]:
+                - link "Tolerances" [ref=e317] [cursor=pointer]:
+                  - /url: "#specs"
+          - generic [ref=e318]:
+            - paragraph [ref=e319]: COMPANY
+            - list [ref=e320]:
+              - listitem [ref=e321]:
+                - link "About" [ref=e322] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=e323]:
+                - link "Contact" [ref=e324] [cursor=pointer]:
+                  - /url: "#contact"
+              - listitem [ref=e325]:
+                - link "Careers" [ref=e326] [cursor=pointer]:
+                  - /url: "#"
+        - generic [ref=e327]:
+          - paragraph [ref=e328]: Built to your spec.
+          - link "Request a quote" [ref=e329] [cursor=pointer]:
+            - /url: "#contact"
+            - text: Request a quote
+            - img [ref=e330]
+      - generic [ref=e332]:
+        - paragraph [ref=e333]: STELLA 2026
+        - list [ref=e334]:
+          - listitem [ref=e335]:
+            - generic [ref=e337]: "#16386E"
+            - generic [ref=e338]: navy
+          - listitem [ref=e339]:
+            - generic [ref=e341]: "#2F6BDB"
+            - generic [ref=e342]: blue
+          - listitem [ref=e343]:
+            - generic [ref=e345]: "#9DC1F5"
+            - generic [ref=e346]: azure
+          - listitem [ref=e347]:
+            - generic [ref=e349]: "#C7CCD1"
+            - generic [ref=e350]: steel
+          - listitem [ref=e351]:
+            - generic [ref=e353]: "#DFE6F2"
+            - generic [ref=e354]: grid
+  - button "Open Next.js Dev Tools" [ref=e360] [cursor=pointer]:
+    - img [ref=e361]

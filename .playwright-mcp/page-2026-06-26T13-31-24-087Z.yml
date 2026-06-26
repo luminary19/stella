@@ -1,0 +1,383 @@
+- generic:
+  - link:
+    - /url: "#main"
+    - text: Skip to content
+  - banner:
+    - generic:
+      - link:
+        - /url: "#top"
+        - generic: A
+        - generic: STELLA
+      - navigation:
+        - link:
+          - /url: "#parts"
+          - text: Parts
+        - link:
+          - /url: "#process"
+          - text: Process
+        - link:
+          - /url: "#specs"
+          - text: Specs
+        - link:
+          - /url: "#contact"
+          - text: Contact
+        - link:
+          - /url: "#contact"
+          - text: Request a quote
+  - main:
+    - region:
+      - generic:
+        - figure:
+          - generic:
+            - img
+          - img:
+            - generic:
+              - generic: Ø380.0
+            - generic:
+              - generic: "32.0"
+            - generic:
+              - generic: "48.5"
+            - generic:
+              - generic: M12 x 1.25
+              - generic: 6X EQ SP
+            - generic:
+              - generic: //
+              - generic: "0.05"
+              - generic: A
+            - generic:
+              - generic: A
+        - generic:
+          - heading [level=1]: Built to spec.
+          - paragraph: Precision machined car parts, drawn and built to tolerance.
+          - generic:
+            - link:
+              - /url: "#parts"
+              - text: Explore the parts
+            - link:
+              - /url: "#demo"
+              - text: Watch a demo
+        - generic:
+          - generic: Scroll
+    - region:
+      - generic:
+        - paragraph: 05 PARTS
+        - generic:
+          - heading [level=2]: Five mechanisms, drawn and built.
+          - paragraph: Each part runs and explodes in the browser.
+        - generic:
+          - generic: "05"
+        - list:
+          - listitem:
+            - button:
+              - generic: "01"
+              - generic:
+                - img
+              - generic:
+                - generic: V12 ENGINE
+                - generic: 6.5L · 65°
+                - generic:
+                  - text: Open demo
+                  - img
+          - listitem:
+            - button:
+              - generic: "02"
+              - generic:
+                - img
+              - generic:
+                - generic: BRAKE CALIPER
+                - generic: 6-piston monobloc
+                - generic:
+                  - text: Open demo
+                  - img
+          - listitem:
+            - button:
+              - generic: "03"
+              - generic:
+                - img
+              - generic:
+                - generic: TURBOCHARGER
+                - generic: twin-scroll · 18,000 rpm
+                - generic:
+                  - text: Open demo
+                  - img
+          - listitem:
+            - button [expanded]:
+              - generic: "04"
+              - generic:
+                - img
+              - generic:
+                - generic: GEARBOX
+                - generic: 8-speed DCT
+                - generic:
+                  - text: Open demo
+                  - img
+          - listitem:
+            - button:
+              - generic: "05"
+              - generic:
+                - img
+              - generic:
+                - generic: COILOVER
+                - generic: 2-way adjustable
+                - generic:
+                  - text: Open demo
+                  - img
+    - region:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic: LIVE DEMO
+              - paragraph: Rotate it. Explode it. Run the mechanism.
+            - group:
+              - generic:
+                - generic:
+                  - generic: Ø348.0 rotor dia
+                - generic:
+                  - generic: 6-PISTON
+                - generic:
+                  - generic: "0.02"
+                  - generic: A
+                - generic: A
+              - generic:
+                - table:
+                  - rowgroup:
+                    - row:
+                      - rowheader: MATERIAL
+                      - cell: forged 2-piece
+                    - row:
+                      - rowheader: PISTONS
+                      - cell: six
+                    - row:
+                      - rowheader: WEIGHT
+                      - cell: 3.9 kg
+                    - row:
+                      - rowheader: FINISH
+                      - cell: anodized
+              - generic:
+                - generic:
+                  - generic: Explode
+                  - generic:
+                    - generic:
+                      - slider
+                - generic:
+                  - generic: Run
+                  - button:
+                    - img
+                - generic:
+                  - generic: Blueprint
+                  - switch [checked]
+    - region:
+      - generic:
+        - generic:
+          - paragraph: 02 PROCESS
+          - heading [level=2]: Held to one hundredth of a millimetre
+          - generic:
+            - generic:
+              - generic: 5-AXIS CNC
+              - generic: Simultaneous milling
+            - generic:
+              - generic: TOLERANCE
+              - generic: ±0.01 mm
+            - generic:
+              - generic: MATERIALS
+              - generic: Billet alloy & titanium
+            - generic:
+              - generic: FINISHING
+              - generic: Anodize · DLC · bead-blast
+          - generic:
+            - table:
+              - rowgroup:
+                - row:
+                  - rowheader: UNITS
+                  - cell: MM
+                - row:
+                  - rowheader: TOLERANCE
+                  - cell: ISO 2768-mK
+                - row:
+                  - rowheader: SURFACE
+                  - cell: Ra 0.8 µm
+                - row:
+                  - rowheader: METHOD
+                  - cell: CNC MACHINED
+            - paragraph:
+              - generic: A
+              - text: PRIMARY MOUNTING FACE
+        - figure:
+          - generic:
+            - img
+            - generic:
+              - generic: Ø420.0
+    - region:
+      - generic:
+        - paragraph: BY THE NUMBERS
+        - generic:
+          - generic:
+            - generic:
+              - generic: "50.00"
+            - generic: ±0.01 mm
+            - generic: TOLERANCE
+            - generic: GD&T ISO 1101
+          - generic:
+            - generic:
+              - generic: "5.00"
+            - generic: 5-AXIS
+            - generic: MACHINING
+            - generic: CAPABILITY ISO 230-1
+          - generic:
+            - generic:
+              - generic: "18.0"
+            - generic: 18,000
+            - generic: RPM TESTED
+            - generic: TEST METHOD ISO 1940-1
+          - generic:
+            - generic:
+              - generic: "100"
+            - generic: 100%
+            - generic: INSPECTED
+            - generic: QA STANDARD ISO 9001
+    - region:
+      - generic:
+        - img
+        - generic:
+          - generic: STELLA SPEC
+          - generic: A
+        - generic:
+          - paragraph: The parts behind the performance
+          - paragraph: Trusted by racing teams and supercar owners
+  - contentinfo:
+    - generic:
+      - generic:
+        - generic: "1440"
+      - generic:
+        - generic:
+          - link:
+            - /url: "#top"
+            - generic: A
+            - generic: STELLA
+          - paragraph: Precision automotive mechanics.
+        - navigation:
+          - generic:
+            - paragraph: PARTS
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#parts"
+                  - text: Engine
+              - listitem:
+                - link:
+                  - /url: "#parts"
+                  - text: Caliper
+              - listitem:
+                - link:
+                  - /url: "#parts"
+                  - text: Turbo
+              - listitem:
+                - link:
+                  - /url: "#parts"
+                  - text: Gearbox
+              - listitem:
+                - link:
+                  - /url: "#parts"
+                  - text: Coilover
+          - generic:
+            - paragraph: SHOP
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#process"
+                  - text: Process
+              - listitem:
+                - link:
+                  - /url: "#process"
+                  - text: Materials
+              - listitem:
+                - link:
+                  - /url: "#specs"
+                  - text: Tolerances
+          - generic:
+            - paragraph: COMPANY
+            - list:
+              - listitem:
+                - link:
+                  - /url: "#"
+                  - text: About
+              - listitem:
+                - link:
+                  - /url: "#contact"
+                  - text: Contact
+              - listitem:
+                - link:
+                  - /url: "#"
+                  - text: Careers
+        - generic:
+          - paragraph: Built to your spec.
+          - link:
+            - /url: "#contact"
+            - text: Request a quote
+            - img
+      - generic:
+        - paragraph: STELLA 2026
+        - list:
+          - listitem:
+            - generic: "#16386E"
+            - generic: navy
+          - listitem:
+            - generic: "#2F6BDB"
+            - generic: blue
+          - listitem:
+            - generic: "#9DC1F5"
+            - generic: azure
+          - listitem:
+            - generic: "#C7CCD1"
+            - generic: steel
+          - listitem:
+            - generic: "#DFE6F2"
+            - generic: grid
+  - alert
+  - dialog "GEARBOX interactive demo" [active] [ref=e373]:
+    - heading "GEARBOX interactive demo" [level=2] [ref=e374]
+    - paragraph [ref=e375]: Eight ratios, meshed and timed. Interactive 3D demo — rotate, explode, run the mechanism and toggle the blueprint view.
+    - generic [ref=e376]:
+      - generic [ref=e377]:
+        - generic [ref=e378]: GEARBOX
+        - paragraph [ref=e379]: Eight ratios, meshed and timed.
+      - group "GEARBOX interactive 3D demo. Use the controls below to explode, run and toggle the blueprint view." [ref=e380]:
+        - generic:
+          - generic:
+            - generic: 8-SPEED DCT
+          - generic:
+            - generic: DUAL-CLUTCH
+          - generic:
+            - generic: "0.04"
+            - generic: A
+          - generic: A
+        - generic:
+          - table:
+            - rowgroup:
+              - row "TYPE dual-clutch":
+                - rowheader "TYPE"
+                - cell "dual-clutch"
+              - row "RATIOS eight":
+                - rowheader "RATIOS"
+                - cell "eight"
+              - row "TORQUE 900 Nm":
+                - rowheader "TORQUE"
+                - cell "900 Nm"
+              - row "SHIFT < 50 ms":
+                - rowheader "SHIFT"
+                - cell "< 50 ms"
+        - generic [ref=e384]:
+          - generic [ref=e385]:
+            - generic [ref=e386]: Explode
+            - generic "Explode" [ref=e387]:
+              - slider "Explode amount" [ref=e390]
+          - generic [ref=e392]:
+            - generic [ref=e393]: Run
+            - button "Run mechanism" [ref=e394] [cursor=pointer]:
+              - img [ref=e395]
+          - generic [ref=e398]:
+            - generic [ref=e399]: Blueprint
+            - switch "Blueprint" [checked] [ref=e400] [cursor=pointer]
+    - button "Close demo" [ref=e402] [cursor=pointer]:
+      - img [ref=e403]

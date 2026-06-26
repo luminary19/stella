@@ -1,0 +1,136 @@
+.hero {
+  position: relative;
+  z-index: var(--z-base);
+  overflow: hidden;
+  min-height: clamp(580px, calc(100svh - 76px), 940px);
+  display: flex;
+  align-items: stretch;
+}
+
+.inner {
+  position: relative;
+  width: 100%;
+  display: grid;
+  align-items: center;
+}
+
+/* ---- rotor figure (center-right, dominant) ----------------------------- */
+.figure {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: clamp(-2rem, -1vw, 0rem);
+  transform: translateY(-48%);
+  width: clamp(360px, 52vw, 720px);
+  aspect-ratio: 1 / 1;
+  z-index: 1;
+}
+.rotorBox {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.rotorImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* subtle cool studio float */
+  filter: drop-shadow(0 24px 48px oklch(34.83% 0.1019 259.41 / 0.14));
+}
+
+/* construction-circle overlay strengthens the blueprint (left) half */
+.rotorOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ---- drafting callouts (SVG over the whole figure) --------------------- */
+.drafting {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: visible;
+}
+.drafting text {
+  font-family: var(--font-mono);
+  fill: var(--accent-deep);
+  letter-spacing: 0.02em;
+}
+.dLine { stroke: var(--accent); stroke-width: 0.5; }
+.dLineSoft { stroke: var(--accent); stroke-width: 0.4; opacity: 0.7; }
+.dArrow { fill: var(--accent); }
+.dxOrigin { transform-box: fill-box; transform-origin: left center; }
+.dyOrigin { transform-box: fill-box; transform-origin: center top; }
+.dFade { /* default visible; anime hides+reveals */ }
+
+/* ---- copy block (lower-left over paper) -------------------------------- */
+.copy {
+  position: relative;
+  z-index: 4;
+  grid-column: 1;
+  align-self: end;
+  padding-inline-start: var(--gutter);
+  padding-block-end: clamp(var(--space-2xl), 9vh, var(--space-4xl));
+  max-width: min(38rem, 80%);
+}
+.headline {
+  font-family: var(--font-sans);
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-display);
+  color: var(--ink);
+  margin-block-end: var(--space-md);
+}
+.support {
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  line-height: var(--leading-mono);
+  color: var(--ink-soft);
+  max-width: min(30rem, 92%);
+  margin-block-end: var(--space-lg);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* scroll cue */
+.scrollCue {
+  position: absolute;
+  inset-inline-start: var(--gutter);
+  inset-block-end: var(--space-md);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.scrollCue span:last-child { width: 32px; height: var(--hairline-w); background: var(--rule-dim); display: inline-block; }
+
+/* ---- responsive: stack figure over copy -------------------------------- */
+@media (max-width: 880px) {
+  .hero { min-height: auto; padding-block: var(--space-xl) var(--space-3xl); }
+  .inner { display: flex; flex-direction: column; gap: var(--space-xl); }
+  .figure {
+    position: static;
+    transform: none;
+    width: min(420px, 86vw);
+    margin-inline: auto;
+    order: -1;
+  }
+  .copy { padding: 0 var(--gutter); max-width: 36rem; }
+  .scrollCue { display: none; }
+  /* keep the largest callouts; drop the dense small ones on phones */
+  .drafting [data-mobile-hide] { display: none; }
+}
+@media (max-width: 520px) {
+  .drafting text { display: none; }
+}

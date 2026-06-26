@@ -1,0 +1,130 @@
+.band {
+  position: relative;
+  background: var(--navy);
+  color: var(--text-on-dark);
+  overflow: hidden;
+}
+/* faint lighter-navy engineering grid on the dark band */
+.band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--azure) 18%, transparent) var(--hairline-w), transparent var(--hairline-w)),
+    linear-gradient(to bottom, color-mix(in oklab, var(--azure) 18%, transparent) var(--hairline-w), transparent var(--hairline-w));
+  background-size: var(--grid-unit) var(--grid-unit);
+  background-position: center top;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(var(--space-2xl), 7vw, var(--space-4xl));
+}
+
+.eyebrow {
+  text-align: center;
+  margin-block-end: var(--space-2xl);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.metric {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-inline: clamp(var(--space-sm), 2vw, var(--space-lg));
+  padding-block: var(--space-sm);
+  border-inline-start: var(--hairline-w) solid color-mix(in oklab, var(--azure) 26%, transparent);
+}
+.metric:first-child {
+  border-inline-start: none;
+}
+
+/* small accent dimension line + value above each metric */
+.dim {
+  position: relative;
+  width: clamp(54px, 6vw, 86px);
+  height: 9px;
+  margin-block-end: var(--space-sm);
+}
+.dim::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  height: var(--hairline-w);
+  background: var(--azure);
+  opacity: 0.7;
+}
+.dim::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  height: 9px;
+  border-inline: var(--hairline-w) solid var(--azure);
+  opacity: 0.55;
+}
+.dimValue {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  transform: translate(-50%, -50%);
+  padding-inline: 0.5em;
+  background: var(--navy);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: color-mix(in oklab, var(--azure) 90%, white);
+  letter-spacing: var(--tracking-wide);
+  font-variant-numeric: tabular-nums;
+}
+
+.value {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-snug);
+  color: var(--text-on-dark);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+.label {
+  margin-block-start: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--azure);
+}
+.note {
+  margin-block-start: var(--space-3xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.02em;
+  color: var(--azure);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- responsive -------------------------------------------------------- */
+@media (max-width: 720px) {
+  .row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xl) 0;
+  }
+  .metric:nth-child(odd) {
+    border-inline-start: none;
+  }
+}
+@media (max-width: 380px) {
+  .row { grid-template-columns: 1fr; }
+  .metric { border-inline-start: none; }
+}
